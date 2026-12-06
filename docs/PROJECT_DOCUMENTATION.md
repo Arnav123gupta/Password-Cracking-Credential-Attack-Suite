@@ -106,6 +106,9 @@ The following is the repository structure at the time this documentation was upd
 
 ```text
 PCCAS/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── data/
 │   ├── dictionary_demo.json
 │   ├── hash_samples.json

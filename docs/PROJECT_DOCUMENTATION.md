@@ -119,7 +119,9 @@ PCCAS/
 │   ├── PROJECT_DOCUMENTATION.md
 │   └── SUBMISSION_CHECKLIST.md
 ├── evidence/
-│   └── README.md
+│   ├── README.md
+│   └── screenshots/
+│       └── README.md
 ├── modules/
 │   ├── attack_simulator.py
 │   ├── credential_lab.py

@@ -65,6 +65,9 @@ See [System Architecture and Workflow](docs/FLOWCHART.md) for the full Mermaid d
 
 ```text
 PCCAS/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── data/
 │   ├── dictionary_demo.json
 │   ├── hash_samples.json
@@ -72,7 +75,12 @@ PCCAS/
 ├── docs/
 │   ├── FLOWCHART.md
 │   ├── PRESENTATION_OUTLINE.md
-│   └── PROJECT_DOCUMENTATION.md
+│   ├── PROJECT_DOCUMENTATION.md
+│   └── SUBMISSION_CHECKLIST.md
+├── evidence/
+│   ├── README.md
+│   └── screenshots/
+│       └── README.md
 ├── modules/
 │   ├── attack_simulator.py
 │   ├── credential_lab.py

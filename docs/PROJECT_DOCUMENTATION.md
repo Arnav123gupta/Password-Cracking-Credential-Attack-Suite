@@ -98,16 +98,25 @@ Coordinates the demonstration workflow, calls the modules, prints a summary, and
 9. Generate JSON and TXT reports.
 10. Display completion status.
 
-See [FLOWCHART.md](FLOWCHART.md) for the Mermaid workflow diagram.
+See [FLOWCHART.md](FLOWCHART.md) for the Mermaid architecture and workflow diagrams.
 
 ## 8. Project Structure
+
+The following is the repository structure at the time this documentation was updated:
 
 ```text
 PCCAS/
 ├── data/
-│   ├── test_cases.json
+│   ├── dictionary_demo.json
 │   ├── hash_samples.json
-│   └── dictionary_demo.json
+│   └── test_cases.json
+├── docs/
+│   ├── FLOWCHART.md
+│   ├── PRESENTATION_OUTLINE.md
+│   ├── PROJECT_DOCUMENTATION.md
+│   └── SUBMISSION_CHECKLIST.md
+├── evidence/
+│   └── README.md
 ├── modules/
 │   ├── attack_simulator.py
 │   ├── credential_lab.py
@@ -118,17 +127,12 @@ PCCAS/
 │   └── report_generator.py
 ├── tests/
 │   ├── test_attack_simulator.py
-│   ├── test_credential_lab.py
 │   ├── test_dictionary_generator.py
 │   ├── test_hash_format_analyzer.py
 │   ├── test_main.py
 │   ├── test_password_analyzer.py
 │   ├── test_policy_checker.py
 │   └── test_report_generator.py
-├── docs/
-│   ├── FLOWCHART.md
-│   ├── PRESENTATION_OUTLINE.md
-│   └── PROJECT_DOCUMENTATION.md
 ├── main.py
 └── requirements.txt
 ```
@@ -206,7 +210,9 @@ The local verification output shared during project development reported:
 | pip-audit | No known vulnerabilities found |
 | Python compilation | Passed |
 
-Bandit findings for fixed synthetic fixture values were annotated with narrowly scoped `# nosec B105` comments and explanatory reasons. This suppresses those specific findings; it does not mean Bandit independently proves the values harmless. Re-run all checks after future code changes.
+These are recorded results from the tested local revision and environment, not a guarantee for every future revision. Re-run the checks on the exact revision being submitted and use the new output as current evidence.
+
+Bandit findings for fixed synthetic fixture values were annotated with narrowly scoped `# nosec B105` comments and explanatory reasons. This suppresses those specific findings; it does not mean Bandit independently proves the values harmless.
 
 ## 11. Output and Reports
 

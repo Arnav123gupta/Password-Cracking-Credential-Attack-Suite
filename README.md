@@ -3,20 +3,19 @@
 <div align="center">
 
 # PCCAS
-### Password Security Auditing Toolkit
+### Password Cracking & Credential Attack Suite
 
-**A Python-based educational toolkit for understanding password hygiene and defensive password-policy checks.**
+**A Python-based educational project for password hygiene, local policy validation, synthetic credential-risk demonstrations, and reporting.**
 
 Analyze · Validate · Simulate · Report
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/Tests-35%20passed-2E8B57?style=for-the-badge&logo=pytest&logoColor=white" alt="35 tests passed" />
-  <img src="https://img.shields.io/badge/Coverage-94%25-087E8B?style=for-the-badge" alt="94 percent coverage" />
-  <img src="https://img.shields.io/badge/Use-Defensive%20%26%20Educational-6D28D9?style=for-the-badge" alt="Defensive and educational" />
+  <img src="https://img.shields.io/badge/Tests-35%20recorded-2E8B57?style=for-the-badge&logo=pytest&logoColor=white" alt="35 tests recorded" />
+  <img src="https://img.shields.io/badge/Scope-Synthetic%20Only-6D28D9?style=for-the-badge" alt="Synthetic data only" />
 </p>
 
-[Overview](#overview) · [Features](#features) · [Setup](#setup) · [Usage](#usage) · [Testing](#testing) · [Security scope](#security-scope)
+[Overview](#overview) · [Features](#features) · [Setup](#setup) · [Usage](#usage) · [Testing](#testing) · [Security scope](#security-scope) · [Documentation](#documentation)
 
 </div>
 
@@ -24,57 +23,59 @@ Analyze · Validate · Simulate · Report
 
 ## Overview
 
-**PCCAS (Password Security Auditing Toolkit)** is a Python project that brings together several foundational password-security concepts in one local, educational workflow. It provides approximate password-strength indicators, configurable policy validation, structural hash-format hints, synthetic sample-data generation, a local lockout-policy simulation, and report generation.
+**PCCAS (Password Cracking & Credential Attack Suite)** is a modular Python educational project for understanding password hygiene and defensive credential-security concepts through local synthetic examples.
 
-The project is designed for learning, demonstration, and defensive security awareness. It is not a password-cracking tool and does not interact with real login services.
+Despite the project title, the current implementation is a **simulation-only educational toolkit**. It does not crack real password hashes, guess passwords against accounts, extract credentials, or interact with authentication services.
 
 > [!IMPORTANT]
-> **Use synthetic test data only.** Do not enter real, reused, or production passwords. PCCAS does not collect credentials, crack hashes, access accounts, or send authentication attempts to external services.
+> Use synthetic test values only. Never enter real, reused, or production passwords, password dumps, API keys, or tokens. PCCAS does not access real credential stores or send login attempts.
 
 ## Features
 
-| Module | What it does |
+| Module | Purpose |
 |---|---|
-| Password analyzer | Reviews password length and character-class indicators, and provides improvement suggestions |
-| Synthetic data generator | Creates a small set of sample records for repeatable local demonstrations |
-| Hash-format analyzer | Examines hexadecimal structure and length to return possible format hints |
-| Lockout simulator | Demonstrates configurable attempt thresholds and lockout duration locally |
-| Policy checker | Checks sample passwords against configured policy requirements |
-| Report generator | Writes demonstration results in JSON and plain-text formats |
+| Password analyzer | Estimates sample characteristics and gives improvement guidance |
+| Synthetic data generator | Creates fixed, labeled demonstration data |
+| Hash-format analyzer | Provides heuristic hints from sample-string structure |
+| Resistance / lockout simulator | Demonstrates local concepts and mathematical estimates |
+| Policy checker | Evaluates synthetic samples against configured local rules |
+| Mock credential lab | Shows Linux / Windows record placeholders and evaluates mock risk labels |
+| Report generator | Writes JSON and plain-text demonstration reports |
 
-### How the workflow fits together
+### Workflow
 
 ```text
-                     main.py
-                (demo entry point)
-                       |
-          +------------+-------------+
-          |            |             |
-          v            v             v
-   Password       Policy        Hash-format
-   analyzer       checker        analyzer
-          |            |             |
-          +------------+-------------+
-                       |
-                       v
-              Local lockout-policy
-                  simulation
-                       |
-                       v
-                Report generator
-                  JSON / TXT
+main.py
+  ├── Synthetic test-data generator
+  ├── Password analyzer
+  ├── Password policy checker
+  ├── Hash-format analyzer
+  ├── Resistance / lockout simulator
+  └── Mock credential lab
+          |
+          v
+    Report generator
+       ├── JSON report
+       └── TXT report
 ```
 
-### Project structure
+See [System Architecture and Workflow](docs/FLOWCHART.md) for the full Mermaid diagrams.
+
+## Project structure
 
 ```text
 PCCAS/
 ├── data/
-│   ├── test_cases.json
-│   └── hash_samples.json
+│   ├── dictionary_demo.json
+│   ├── hash_samples.json
+│   └── test_cases.json
+├── docs/
+│   ├── FLOWCHART.md
+│   ├── PRESENTATION_OUTLINE.md
+│   └── PROJECT_DOCUMENTATION.md
 ├── modules/
-│   ├── __init__.py
 │   ├── attack_simulator.py
+│   ├── credential_lab.py
 │   ├── dictionary_generator.py
 │   ├── hash_format_analyzer.py
 │   ├── password_analyzer.py
@@ -89,11 +90,10 @@ PCCAS/
 │   ├── test_policy_checker.py
 │   └── test_report_generator.py
 ├── main.py
-├── requirements.txt
-└── README.md
+└── requirements.txt
 ```
 
-Generated reports are written to the local `reports/` directory. That directory is intentionally excluded from version control so generated output is not accidentally committed.
+Generated reports are written to the local `reports/` directory. They may be excluded from version control; review them before sharing.
 
 ## Requirements
 
@@ -106,8 +106,8 @@ Generated reports are written to the local `reports/` directory. That directory 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Arnav123gupta/PCCAS-Password-Security-Auditing-Toolkit.git
-cd PCCAS-Password-Security-Auditing-Toolkit
+git clone https://github.com/Arnav123gupta/Password-Cracking-Credential-Attack-Suite.git
+cd Password-Cracking-Credential-Attack-Suite
 ```
 
 ### 2. Create and activate a virtual environment
@@ -126,7 +126,7 @@ py -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-### 3. Install project dependencies
+### 3. Install dependencies
 
 ```bash
 python -m pip install -r requirements.txt
@@ -140,89 +140,63 @@ Run the local demonstration from the repository root:
 python main.py
 ```
 
-The demo uses local synthetic examples. It does not connect to websites, external APIs, or authentication services.
+The program uses local synthetic examples and does not need an external account, network target, or authentication service.
 
 ### Generated reports
 
-The report generator creates:
-
-- `reports/pccas_report.json` — structured report data.
-- `reports/pccas_report.txt` — a readable text summary.
-
-Inspect generated reports before sharing them. Keep real credentials and secrets out of report files and the repository.
+- `reports/pccas_report.json` — structured report output.
+- `reports/pccas_report.txt` — readable text summary.
 
 ## Testing
 
-Run the automated test suite:
+Run the automated tests:
 
 ```bash
 python -m pytest -v
 ```
 
-### Latest verified project checks
+A previously recorded local run reported **35 passed**. Re-run the tests on the revision being submitted and use the current terminal output as evidence.
 
-At commit `60badce`, the project checks reported:
-
-| Check | Result |
-|---|---:|
-| Automated tests | 35 passed |
-| Branch-aware test coverage | 94% |
-| Bandit scan (`-ll`) | No issues identified |
-| pip-audit | No known vulnerabilities found |
-| Python compilation | Passed |
-| Synthetic JSON validation | Passed |
-
-These are results from the recorded local audit, not a guarantee that every future revision or environment will produce the same results.
-
-### Run the additional audit tools
-
-The additional tools below are used for project auditing and are not part of the runtime requirements file. Install them separately when you want to reproduce the full audit:
+Optional project checks, when the tools are installed:
 
 ```bash
-python -m pip install coverage bandit pip-audit
-coverage run --branch -m pytest
-coverage report -m
-bandit -r main.py modules -ll
-pip-audit -r requirements.txt
 python -m compileall -q main.py modules tests
-python -m json.tool data/test_cases.json
-python -m json.tool data/hash_samples.json
+bandit -r main.py modules -ll
+pip-audit
 ```
 
-## Security scope and limitations
+The recorded documentation snapshot reports a passing compilation check, no Bandit issues after narrowly scoped annotations for fixed synthetic fixtures, and no known dependency vulnerabilities in the pip-audit run. These results apply only to the tested revision and environment. Re-run checks before submission.
 
-PCCAS is intentionally limited to defensive, non-invasive, local functionality.
+## Security scope
 
-- **Strength score is approximate:** the analyzer uses simplified indicators. Its score is not a guarantee of password strength and does not fully model human choice, reuse, or predictable patterns.
-- **Common-password sample is limited:** the built-in examples are educational test data, not a comprehensive or current breach corpus.
-- **Hash-format hints are inconclusive:** matching a length and character set cannot reliably identify a hash algorithm. Different formats can share the same structure.
-- **Lockout behavior is simulated:** the module demonstrates a policy locally; it does not attempt authentication against a real account or service.
-- **Synthetic data only:** do not add real passwords, password dumps, API keys, tokens, or other secrets to the repository.
+PCCAS is intentionally limited to local defensive education:
 
-PCCAS is an educational project, not a substitute for a professional security assessment or an enterprise password-management system.
+- Synthetic test values and mock records only.
+- No reading of `/etc/shadow` or Windows SAM/SYSTEM credential stores.
+- No extraction or processing of real credentials.
+- No real password guessing, cracking, or login attempts.
+- No external authentication endpoints or account access.
+- Hash-format hints are heuristic and are not cryptographic verification.
+- Resistance estimates are mathematical illustrations, not cracking operations.
+
+Do not use PCCAS with real accounts or secrets.
+
+## Documentation
+
+- [Full project documentation](docs/PROJECT_DOCUMENTATION.md)
+- [System architecture and workflow](docs/FLOWCHART.md)
+- [Final presentation plan](docs/PRESENTATION_OUTLINE.md)
+- [Evidence capture guide](evidence/README.md)
+- [Submission checklist](docs/SUBMISSION_CHECKLIST.md)
 
 ## Roadmap
 
-- [ ] Improve password-pattern analysis and document scoring assumptions.
-- [ ] Expand policy configuration and edge-case coverage.
-- [ ] Add HTML report generation.
-- [ ] Add a reproducible CI workflow for tests and security checks.
-- [ ] Add reviewed screenshots and expanded usage documentation.
-
-## Contributing
-
-Contributions that improve defensive security education, code quality, documentation, accessibility, or test coverage are welcome. Keep proposed changes within the project's safe, local, educational scope.
+- [ ] Expand boundary-condition tests.
+- [ ] Document policy configuration options.
+- [ ] Add an optional HTML report format using synthetic results.
+- [ ] Add reproducible CI checks.
+- [ ] Add genuine screenshots captured from a local run.
 
 ## Disclaimer
 
-This project is provided for educational and defensive security awareness. Only assess data and systems you own or are explicitly authorized to assess. The maintainers make no guarantee that the toolkit is suitable for production security decisions.
-
----
-
-<div align="center">
-
-**PCCAS — Password Security Auditing Toolkit**
-
-*Python · Password hygiene · Policy validation · Defensive security*
-
-</div>
+PCCAS is an educational project for defensive security awareness. Use synthetic data only. It is not a production credential-auditing platform or a substitute for a professional security assessment.
